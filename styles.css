@@ -1,0 +1,122 @@
+/* =====================================================================
+ * Pixiv 标注显示插件
+ * 1) 原样纯文本模式：把 pixiv 专有标注当作普通文本渲染
+ * 2) 美化渲染模式：注音、强调、粗斜体、分页等做成排版效果
+ * 文件内容永远不会被修改。
+ * ===================================================================== */
+
+/* ---------------------------- 原样纯文本 ---------------------------- */
+
+.pixiv-tag-plain {
+  color: var(--text-normal);
+  font-family: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  white-space: pre-wrap;
+  cursor: text;
+}
+
+/* ---------------------------- 美化渲染 ---------------------------- */
+
+.pixiv-tag-pretty {
+  color: var(--text-normal);
+  text-decoration: none;
+}
+
+/* [[rb:漢字 > ふりがな]] */
+.pixiv-ruby rt {
+  font-size: 0.52em;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+/* [[emphasismark:テキスト > ﹅]] */
+.pixiv-em {
+  text-emphasis-style: var(--pixiv-em-mark, "﹅");
+  text-emphasis-position: over right;
+  -webkit-text-emphasis-style: var(--pixiv-em-mark, "﹅");
+  -webkit-text-emphasis-position: over right;
+}
+
+/* [chapter:章タイトル] */
+.pixiv-chapter {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  font-weight: var(--bold-weight, 600);
+  font-size: 1.12em;
+  padding: 0.35em 0;
+  letter-spacing: 0.04em;
+}
+
+/* [newpage] */
+.pixiv-newpage {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller, 0.8em);
+  border-top: 1px dashed var(--background-modifier-border-hover);
+  margin: 0.2em 0;
+}
+
+.pixiv-newpage::before {
+  content: "改ページ";
+  display: inline-block;
+  transform: translateY(-0.7em);
+  background: var(--background-primary);
+  padding: 0 0.6em;
+}
+
+/* [pixivimage:...] / [uploadedimage:...] / [jump:...] */
+.pixiv-chip {
+  display: inline-block;
+  font-family: var(--font-monospace);
+  font-size: 0.82em;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  padding: 0 0.4em;
+  line-height: 1.5;
+}
+
+/* [[jumpuri:タイトル > URL]] */
+.pixiv-jumpuri {
+  color: var(--link-external-color);
+  text-decoration: underline;
+  text-decoration-color: var(--link-external-decoration-color, currentColor);
+  cursor: pointer;
+}
+
+/* =====================================================================
+ * 兜底样式：仅在拿不到 CM6 模块、退化为「加类名」方案时生效。
+ * 只做视觉中性化，不参与任何 DOM 结构调整，因此不会引发重渲染循环。
+ * ===================================================================== */
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-hmd-internal-link.pixiv-plain-fallback {
+  color: var(--text-normal) !important;
+  font-weight: inherit !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-hmd-internal-link.pixiv-plain-fallback
+  .cm-underline {
+  color: var(--text-normal) !important;
+  text-decoration: none !important;
+  border-bottom: 0 !important;
+  cursor: text !important;
+  pointer-events: none !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-hmd-internal-link.pixiv-plain-fallback::before {
+  content: "[[";
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-hmd-internal-link.pixiv-plain-fallback::after {
+  content: "]]";
+}
